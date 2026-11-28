@@ -60,6 +60,14 @@ adb connect <IP_DEL_CELU>:<PUERTO>
 adb -s <IP_DEL_CELU>:<PUERTO> install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+## Pedirle la instalación a una IA
+
+Podés copiar y pegar este prompt en una IA con acceso a terminal/ADB (por ejemplo Codex, Claude Code, etc.):
+
+```text
+Cloná el repo https://github.com/cristianvw/AnotherCheapEndoscopeCamera, compilá el APK debug de Android y instalalo en mi celular conectado por ADB. Después de instalar, otorgá el permiso android.permission.CAMERA a com.example.endoscope2. Si ADB por USB no está disponible, ayudame a conectarlo por ADB Wi‑Fi. Cuando termines, decime cómo abrir la app y probar la cámara del endoscopio.
+```
+
 ## Uso
 
 1. Conectá el endoscopio por USB OTG.
