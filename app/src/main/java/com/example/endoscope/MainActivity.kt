@@ -163,6 +163,13 @@ class MainActivity : BaseActivity(), ICameraStateCallBack {
     }
 
     override fun initView() {
+        val appLocales = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales()
+        if (appLocales.isEmpty) {
+            androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                androidx.core.os.LocaleListCompat.forLanguageTags("en")
+            )
+            return
+        }
         binding.btnCapture.setOnClickListener { capturePhoto() }
         binding.btnRecord.setOnClickListener { toggleRecord() }
         binding.btnRotate.setOnClickListener { rotateCamera() }
@@ -636,9 +643,22 @@ class MainActivity : BaseActivity(), ICameraStateCallBack {
             setPadding(48, 24, 48, 0)
         }
 
+        val langLabel = android.widget.TextView(this).apply { text = getString(R.string.language) }
+        val langOptions = arrayOf(getString(R.string.lang_english), getString(R.string.lang_spanish))
+        val langSpinner = android.widget.Spinner(this)
+        val langAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, langOptions).also {
+            it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        }
+        langSpinner.adapter = langAdapter
+        val currentLangTag = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().toLanguageTags()
+        langSpinner.setSelection(if (currentLangTag.startsWith("es")) 1 else 0, false)
+        container.addView(langLabel)
+        container.addView(langSpinner)
+
+
         val uvcControl = (mUvcCameraHelper as? com.herohan.uvcapp.CameraHelper)?.uvcControl
         fun addSlider(label: String, enabled: Boolean, limit: IntArray?, current: Int, onSet: (Int) -> Unit) {
-            val lbl = android.widget.TextView(this).apply { text = if (enabled && limit != null) label else "$label (no disponible)" }
+            val lbl = android.widget.TextView(this).apply { text = if (enabled && limit != null) label else getString(R.string.not_available, label) }
             val seek = android.widget.SeekBar(this)
             if (enabled && limit != null && limit.size >= 2) {
                 val minVal = limit[0]; val maxVal = limit[1]
@@ -658,27 +678,27 @@ class MainActivity : BaseActivity(), ICameraStateCallBack {
             container.addView(cb)
         }
         if (uvcControl != null) {
-            try { addSlider("Brillo", uvcControl.isBrightnessEnable, if (uvcControl.isBrightnessEnable) uvcControl.updateBrightnessLimit() else null, uvcControl.brightness) { uvcControl.brightness = it } } catch (_: Exception) {}
-            try { addSlider("Contraste", uvcControl.isContrastEnable, if (uvcControl.isContrastEnable) uvcControl.updateContrastLimit() else null, uvcControl.contrast) { uvcControl.contrast = it } } catch (_: Exception) {}
-            try { addSlider("Saturacion", uvcControl.isSaturationEnable, if (uvcControl.isSaturationEnable) uvcControl.updateSaturationLimit() else null, uvcControl.saturation) { uvcControl.saturation = it } } catch (_: Exception) {}
-            try { addSlider("Nitidez", uvcControl.isSharpnessEnable, if (uvcControl.isSharpnessEnable) uvcControl.updateSharpnessLimit() else null, uvcControl.sharpness) { uvcControl.sharpness = it } } catch (_: Exception) {}
-            try { addSlider("Gamma", uvcControl.isGammaEnable, if (uvcControl.isGammaEnable) uvcControl.updateGammaLimit() else null, uvcControl.gamma) { uvcControl.gamma = it } } catch (_: Exception) {}
-            try { addSlider("Ganancia", uvcControl.isGainEnable, if (uvcControl.isGainEnable) uvcControl.updateGainLimit() else null, uvcControl.gain) { uvcControl.gain = it } } catch (_: Exception) {}
-            try { addSlider("Exposicion", uvcControl.isExposureTimeAbsoluteEnable, if (uvcControl.isExposureTimeAbsoluteEnable) uvcControl.updateExposureTimeAbsoluteLimit() else null, uvcControl.exposureTimeAbsolute) { uvcControl.exposureTimeAbsolute = it } } catch (_: Exception) {}
-            try { addCheck("Auto exposicion", uvcControl.isAutoExposureModeEnable, uvcControl.isExposureTimeAuto) { uvcControl.setExposureTimeAuto(it) } } catch (_: Exception) {}
-            try { addSlider("Balance blancos", uvcControl.isWhiteBalanceEnable, if (uvcControl.isWhiteBalanceEnable) uvcControl.updateWhiteBalanceLimit() else null, uvcControl.whiteBalance) { uvcControl.whiteBalance = it } } catch (_: Exception) {}
-            try { addCheck("Auto WB", uvcControl.isWhiteBalanceAutoEnable, uvcControl.whiteBalanceAuto) { uvcControl.whiteBalanceAuto = it } } catch (_: Exception) {}
+            try { addSlider(getString(R.string.brightness), uvcControl.isBrightnessEnable, if (uvcControl.isBrightnessEnable) uvcControl.updateBrightnessLimit() else null, uvcControl.brightness) { uvcControl.brightness = it } } catch (_: Exception) {}
+            try { addSlider(getString(R.string.contrast), uvcControl.isContrastEnable, if (uvcControl.isContrastEnable) uvcControl.updateContrastLimit() else null, uvcControl.contrast) { uvcControl.contrast = it } } catch (_: Exception) {}
+            try { addSlider(getString(R.string.saturation), uvcControl.isSaturationEnable, if (uvcControl.isSaturationEnable) uvcControl.updateSaturationLimit() else null, uvcControl.saturation) { uvcControl.saturation = it } } catch (_: Exception) {}
+            try { addSlider(getString(R.string.sharpness), uvcControl.isSharpnessEnable, if (uvcControl.isSharpnessEnable) uvcControl.updateSharpnessLimit() else null, uvcControl.sharpness) { uvcControl.sharpness = it } } catch (_: Exception) {}
+            try { addSlider(getString(R.string.gamma), uvcControl.isGammaEnable, if (uvcControl.isGammaEnable) uvcControl.updateGammaLimit() else null, uvcControl.gamma) { uvcControl.gamma = it } } catch (_: Exception) {}
+            try { addSlider(getString(R.string.gain), uvcControl.isGainEnable, if (uvcControl.isGainEnable) uvcControl.updateGainLimit() else null, uvcControl.gain) { uvcControl.gain = it } } catch (_: Exception) {}
+            try { addSlider(getString(R.string.exposure), uvcControl.isExposureTimeAbsoluteEnable, if (uvcControl.isExposureTimeAbsoluteEnable) uvcControl.updateExposureTimeAbsoluteLimit() else null, uvcControl.exposureTimeAbsolute) { uvcControl.exposureTimeAbsolute = it } } catch (_: Exception) {}
+            try { addCheck(getString(R.string.auto_exposure), uvcControl.isAutoExposureModeEnable, uvcControl.isExposureTimeAuto) { uvcControl.setExposureTimeAuto(it) } } catch (_: Exception) {}
+            try { addSlider(getString(R.string.white_balance), uvcControl.isWhiteBalanceEnable, if (uvcControl.isWhiteBalanceEnable) uvcControl.updateWhiteBalanceLimit() else null, uvcControl.whiteBalance) { uvcControl.whiteBalance = it } } catch (_: Exception) {}
+            try { addCheck(getString(R.string.auto_wb), uvcControl.isWhiteBalanceAutoEnable, uvcControl.whiteBalanceAuto) { uvcControl.whiteBalanceAuto = it } } catch (_: Exception) {}
         } else {
-            val lbl = android.widget.TextView(this).apply { text = "Controles UVC no disponibles" }; container.addView(lbl)
+            val lbl = android.widget.TextView(this).apply { text = getString(R.string.uvc_controls_unavailable) }; container.addView(lbl)
         }
 
         val forceLandscapeCheck = android.widget.CheckBox(this).apply {
-            text = "Forzar landscape"
+            text = getString(R.string.force_landscape)
             isChecked = mForceLandscape
         }
 
         val resLabel = android.widget.TextView(this).apply {
-            text = "Resolucion"
+            text = getString(R.string.resolution)
             setPadding(0, 24, 0, 8)
         }
         val spinner = android.widget.Spinner(this)
@@ -698,10 +718,19 @@ class MainActivity : BaseActivity(), ICameraStateCallBack {
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 mForceLandscape = forceLandscapeCheck.isChecked
                 requestedOrientation = if (mForceLandscape) android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                binding.btnLandscape.setColorFilter(if (mForceLandscape) 0xFFFFFF00.toInt() else 0xFFFFFFFF.toInt())
                 val sel = spinner.selectedItemPosition
                 if (sel != currentConfigIndex) {
                     currentConfigIndex = sel
                     applySelectedConfig()
+                }
+                val desiredLang = if (langSpinner.selectedItemPosition == 1) "es" else "en"
+                val currentTag = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().toLanguageTags()
+                val normalizedCurrent = if (currentTag.startsWith("es")) "es" else "en"
+                if (desiredLang != normalizedCurrent) {
+                    androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                        androidx.core.os.LocaleListCompat.forLanguageTags(desiredLang)
+                    )
                 }
             }
             .setNegativeButton(android.R.string.cancel, null)
@@ -817,7 +846,7 @@ class MainActivity : BaseActivity(), ICameraStateCallBack {
     private fun startRecord() {
         val helper = mUvcCameraHelper
         if (helper == null || !mUvcCameraOpened) {
-            setStatus(getString(R.string.video_error, "camara no lista"))
+            setStatus(getString(R.string.video_error, getString(R.string.camera_not_ready)))
             return
         }
         val fileName = "VID_ENDOSCOPE_${SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())}.mp4"
@@ -844,7 +873,7 @@ class MainActivity : BaseActivity(), ICameraStateCallBack {
                         binding.recordingTimer.text = "00:00"
                         mTimerHandler.removeCallbacks(mTimerRunnable)
                         mTimerHandler.post(mTimerRunnable)
-                        setStatus("Grabando video...")
+                        setStatus(getString(R.string.recording_video))
                     }
                 }
 
@@ -1008,7 +1037,7 @@ class MainActivity : BaseActivity(), ICameraStateCallBack {
     private fun rotateCamera() {
         mRotationDegrees = (mRotationDegrees + 90) % 360
         applyRotation()
-        setStatus("Rotacion: ${mRotationDegrees}°")
+        setStatus(getString(R.string.rotation_label, mRotationDegrees))
     }
 
     private fun applyRotation() {
@@ -1059,22 +1088,22 @@ class MainActivity : BaseActivity(), ICameraStateCallBack {
                 facing == CameraCharacteristics.LENS_FACING_BACK && hasFlash
             }
             if (cameraId == null) {
-                setStatus("No se encontro linterna en el celu")
+                setStatus(getString(R.string.torch_not_found))
                 return
             }
             mIsFlashOn = !mIsFlashOn
             cm.setTorchMode(cameraId, mIsFlashOn)
             binding.btnFlash.setColorFilter(if (mIsFlashOn) 0xFFFFFF00.toInt() else 0xFFFFFFFF.toInt())
-            setStatus(if (mIsFlashOn) "Linterna encendida" else "Linterna apagada")
+            setStatus(getString(if (mIsFlashOn) R.string.torch_on else R.string.torch_off))
         } catch (e: Exception) {
-            setStatus("Error linterna: ${e.message}")
+            setStatus(getString(R.string.torch_error, e.message ?: ""))
         }
     }
     private fun toggleLandscape() {
         mForceLandscape = !mForceLandscape
         requestedOrientation = if (mForceLandscape) android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         binding.btnLandscape.setColorFilter(if (mForceLandscape) 0xFFFFFF00.toInt() else 0xFFFFFFFF.toInt())
-        setStatus(if (mForceLandscape) "Landscape forzado" else "Rotacion automatica")
+        setStatus(getString(if (mForceLandscape) R.string.landscape_forced else R.string.auto_rotation))
     }
 
 
