@@ -1,0 +1,95 @@
+# AnotherCheapEndoscopeCamera
+
+Aplicación Android simple para usar **endoscopios USB UVC** en el celular: preview en vivo, foto, video y controles básicos de cámara.
+
+> Probada con un endoscopio USB genérico (`6408:8977`) en Android 13 por ADB Wi‑Fi.
+
+## Funciones
+
+- **Preview en vivo** de cámara USB UVC.
+- **Foto** y **grabación de video** (`.mp4`).
+- **Timer de grabación** y botón para **cancelar** grabación (descarta el archivo).
+- **Selector de resolución** desde Configuración.
+- **Controles UVC** (si la cámara los soporta): brillo, contraste, saturación, nitidez, gamma, ganancia, exposición, auto exposición, balance de blancos, auto WB.
+- **Rotar preview** (0°/90°/180°/270°).
+- **Pantalla completa** (tocar la preview para salir).
+- **Linterna del celular**.
+- **Forzar landscape** (botón rápido y opción en Configuración).
+- Panel inferior compacto con scroll horizontal, pensado para portrait/landscape.
+
+## Capturas / UI
+
+- Panel inferior superpuesto sobre la preview.
+- Botón de engranaje: abre Configuración (resolución + controles UVC + landscape).
+- Botón de cámara: toma foto.
+- Botón rojo: inicia/detiene grabación; durante la grabación aparece timer y cancelar.
+
+## Requisitos
+
+- Android **7.0+** (minSdk 24).
+- Celular con soporte **USB OTG**.
+- Permiso de **Cámara** (necesario en Android 13 para dispositivos USB UVC).
+- Android Studio / JDK 17 / Android SDK para compilar.
+
+## Compilar
+
+```bash
+# Windows PowerShell
+$env:JAVA_HOME="C:\Program Files\Android\Android Studio\jbr"
+$env:ANDROID_HOME="$env:LOCALAPPDATA\Android\Sdk"
+.\gradlew.bat :app:assembleDebug
+```
+
+APK generado en:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Instalar por ADB
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell pm grant com.example.endoscope2 android.permission.CAMERA
+```
+
+Si usás ADB por Wi‑Fi porque el puerto USB está ocupado por el endoscopio:
+
+```bash
+adb connect <IP_DEL_CELU>:<PUERTO>
+adb -s <IP_DEL_CELU>:<PUERTO> install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Uso
+
+1. Conectá el endoscopio por USB OTG.
+2. Abrí la app y aceptá permisos.
+3. Si no aparece imagen, abrí **Configuración** y probá otra resolución.
+4. Si la imagen se ve oscura, subí **Brillo** o **Ganancia/Exposición** en Configuración (si el endoscopio lo soporta).
+5. Usá el botón rojo para grabar; la **X** cancela la grabación sin guardarla.
+
+## Backend UVC
+
+La app usa **UVCAndroid** (`com.herohan:UVCAndroid:1.0.13`) como backend de cámara UVC.
+
+Se probó también la integración con **AUSBC/libuvc** (`AndroidUSBCamera`), pero hay un conflicto de nativos JNI entre ambas librerías (`libUVCCamera.so` / `libuvc.so` con símbolos para paquetes distintos). Por eso el proyecto deja UVCAndroid como backend activo y incluye los `.so` de UVCAndroid en `app/src/main/jniLibs/`.
+
+## Estructura relevante
+
+```text
+app/
+  src/main/java/com/example/endoscope/MainActivity.kt
+  src/main/res/layout/activity_main.xml
+  src/main/res/xml/device_filter.xml
+  src/main/jniLibs/               # Nativos UVCAndroid para evitar conflicto JNI
+```
+
+## Notas
+
+- La compatibilidad depende del endoscopio UVC: no todos exponen los mismos controles ni todas las resoluciones.
+- La rotación aplicada es de preview/vista; la rotación embebida en el archivo guardado puede depender del backend/cámara.
+- El `applicationId` es `com.example.endoscope2` para evitar conflictos con instalaciones previas durante pruebas.
+
+## Licencia
+
+Pendiente de definir. Revisar licencias de dependencias antes de redistribuir, especialmente UVCAndroid/AUSBC y nativos incluidos.
