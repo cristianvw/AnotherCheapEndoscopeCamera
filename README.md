@@ -50,7 +50,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell pm grant com.example.endoscope2 android.permission.CAMERA
+adb shell pm grant com.cristianvw.endoscope2 android.permission.CAMERA
 ```
 
 Si usás ADB por Wi‑Fi porque el puerto USB está ocupado por el endoscopio:
@@ -65,7 +65,7 @@ adb -s <IP_DEL_CELU>:<PUERTO> install -r app/build/outputs/apk/debug/app-debug.a
 Podés copiar y pegar este prompt en una IA con acceso a terminal/ADB (por ejemplo Codex, Claude Code, etc.):
 
 ```text
-Cloná el repo https://github.com/cristianvw/AnotherCheapEndoscopeCamera, compilá el APK debug de Android y instalalo en mi celular conectado por ADB. Después de instalar, otorgá el permiso android.permission.CAMERA a com.example.endoscope2. Si ADB por USB no está disponible, ayudame a conectarlo por ADB Wi‑Fi. Cuando termines, decime cómo abrir la app y probar la cámara del endoscopio.
+Cloná el repo https://github.com/cristianvw/AnotherCheapEndoscopeCamera, compilá el APK debug de Android y instalalo en mi celular conectado por ADB. Después de instalar, otorgá el permiso android.permission.CAMERA a com.cristianvw.endoscope2. Si ADB por USB no está disponible, ayudame a conectarlo por ADB Wi‑Fi. Cuando termines, decime cómo abrir la app y probar la cámara del endoscopio.
 ```
 
 ## Uso
@@ -96,7 +96,7 @@ app/
 
 - La compatibilidad depende del endoscopio UVC: no todos exponen los mismos controles ni todas las resoluciones.
 - La rotación aplicada es de preview/vista; la rotación embebida en el archivo guardado puede depender del backend/cámara.
-- El `applicationId` es `com.example.endoscope2` para evitar conflictos con instalaciones previas durante pruebas.
+- El `applicationId` es `com.cristianvw.endoscope2` para evitar conflictos con instalaciones previas durante pruebas.
 
 ## Licencia
 

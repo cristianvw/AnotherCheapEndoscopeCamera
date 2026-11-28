@@ -7,7 +7,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.endoscope2"
+        applicationId = "com.cristianvw.endoscope2"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
