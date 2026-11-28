@@ -121,6 +121,8 @@ app/
 - La rotación aplicada es de preview/vista; la rotación embebida en el archivo guardado puede depender del backend/cámara.
 - El `applicationId` es `com.cristianvw.endoscope2` para evitar conflictos con instalaciones previas durante pruebas.
 
-## Licencia
+## Licencia y avisos de terceros
 
-Open source. Revisar licencias de dependencias antes de redistribuir, especialmente UVCAndroid/AUSBC y nativos incluidos.
+Open source. Antes de redistribuir APK/AAB, revisá licencias y obligaciones de dependencias y nativos incluidos.
+
+- Ver [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) para el detalle verificado (UVCAndroid, AndroidUSBCamera/ernestp, nativos en `jniLibs` y pendientes de confirmación).
