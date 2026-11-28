@@ -21,7 +21,7 @@ Aplicación Android **open source** para usar **endoscopios USB UVC** en el celu
 
 ## Captura
 
-![AnotherCheapEndoscopeCamera](screenshots/app.png)
+![AnotherCheapEndoscopeCamera](screenshots/1.jpg)
 
 ## UI
 
