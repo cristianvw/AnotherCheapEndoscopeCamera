@@ -11,3 +11,7 @@ local.properties
 app/build/
 *.apk
 *.aab
+
+keystore.properties
+*.jks
+*.keystore

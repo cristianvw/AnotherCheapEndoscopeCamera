@@ -162,6 +162,20 @@ class MainActivity : BaseActivity(), ICameraStateCallBack {
         return binding.root
     }
 
+    private val prefs by lazy { getSharedPreferences("endoscope_prefs", MODE_PRIVATE) }
+
+    private fun loadPrefs() {
+        mForceLandscape = prefs.getBoolean("force_landscape", false)
+        requestedOrientation = if (mForceLandscape) android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE else android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        binding.btnLandscape.setColorFilter(if (mForceLandscape) 0xFFFFFF00.toInt() else 0xFFFFFFFF.toInt())
+        val savedIndex = prefs.getInt("config_index", 0)
+        if (savedIndex in cameraConfigs.indices) currentConfigIndex = savedIndex
+    }
+
+    private fun savePrefs() {
+        prefs.edit().putBoolean("force_landscape", mForceLandscape).putInt("config_index", currentConfigIndex).apply()
+    }
+
     override fun initView() {
         val appLocales = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales()
         if (appLocales.isEmpty) {

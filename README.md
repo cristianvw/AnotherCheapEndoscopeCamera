@@ -1,6 +1,8 @@
 # AnotherCheapEndoscopeCamera
 
-Aplicación Android simple para usar **endoscopios USB UVC** en el celular: preview en vivo, foto, video y controles básicos de cámara.
+Aplicación Android **open source** para usar **endoscopios USB UVC** en el celular: preview en vivo, foto, video y controles básicos de cámara.
+
+**FREE: sin pagos, sin publicidad, para siempre.**
 
 > Probada con un endoscopio USB genérico **JK982** (`6408:8977`) en Android 13 por ADB Wi‑Fi.
 
@@ -17,7 +19,11 @@ Aplicación Android simple para usar **endoscopios USB UVC** en el celular: prev
 - **Forzar landscape** (botón rápido y opción en Configuración).
 - Panel inferior compacto con scroll horizontal, pensado para portrait/landscape.
 
-## Capturas / UI
+## Captura
+
+![AnotherCheapEndoscopeCamera](screenshots/app.png)
+
+## UI
 
 - Panel inferior superpuesto sobre la preview.
 - Botón de engranaje: abre Configuración (resolución + controles UVC + landscape).
@@ -44,6 +50,23 @@ APK generado en:
 
 ```text
 app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Release
+
+Para generar release firmado, crear `keystore.properties` en la raíz (no commitear):
+
+```properties
+storeFile=mi-release.jks
+storePassword=***
+keyAlias=***
+keyPassword=***
+```
+
+Luego:
+
+```bash
+.\gradlew.bat :app:assembleRelease
 ```
 
 ## Instalar por ADB
@@ -100,4 +123,4 @@ app/
 
 ## Licencia
 
-Pendiente de definir. Revisar licencias de dependencias antes de redistribuir, especialmente UVCAndroid/AUSBC y nativos incluidos.
+Open source. Revisar licencias de dependencias antes de redistribuir, especialmente UVCAndroid/AUSBC y nativos incluidos.
