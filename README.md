@@ -2,7 +2,7 @@
 
 Aplicación Android simple para usar **endoscopios USB UVC** en el celular: preview en vivo, foto, video y controles básicos de cámara.
 
-> Probada con un endoscopio USB genérico (`6408:8977`) en Android 13 por ADB Wi‑Fi.
+> Probada con un endoscopio USB genérico **JK982** (`6408:8977`) en Android 13 por ADB Wi‑Fi.
 
 ## Funciones
 
