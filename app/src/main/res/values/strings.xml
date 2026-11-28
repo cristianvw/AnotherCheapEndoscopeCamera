@@ -47,5 +47,5 @@
     <string name="torch_error">Flashlight error: %1</string>
     <string name="camera_not_ready">Camera not ready</string>
     <string name="recording_video">Recording video...</string>
-    <string name="rotation_label">Rotation: %1°</string>
+    <string name="rotation_label">Rotation: %1$d°</string>
 </resources>

@@ -47,5 +47,5 @@
     <string name="torch_error">Error linterna: %1</string>
     <string name="camera_not_ready">Cámara no lista</string>
     <string name="recording_video">Grabando video...</string>
-    <string name="rotation_label">Rotación: %1°</string>
+    <string name="rotation_label">Rotación: %1$d°</string>
 </resources>
